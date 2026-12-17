@@ -38,7 +38,7 @@ let HEROES = [
  * @param {*} id 
  */
 function getHeroByIndex(id) {
-  for (let i=1;i<Object.keys(HEROES).length;i++) {
+  for (let i=0;i<Object.keys(HEROES).length;i++) {
     if (HEROES[i].id == id) return i;
   }
   return -1;
@@ -74,8 +74,8 @@ app.post('/todos', (req, res) => {
 app.get('/todos/:todoId', (req, res) => {
   try {
     let todoID = req.params.todoId;
-    if (!TODO[todoID]) res.status(404).send(`Todo {} doesn't exist ${todoID}`);
-    else res.status(200).send(TODO[todoID]);
+    if (!TODOS[todoID]) res.status(404).send(`Todo {} doesn't exist ${todoID}`);
+    else res.status(200).send(TODOS[todoID]);
   } catch(e) {
     res.status(500).send(`Error getting /todos/${todoID}`);
   }
@@ -127,7 +127,7 @@ app.get('/heroes', (req, res) => {
 app.post('/heroes', (req, res) => {
   try {
     let newHero = req.body;
-    let heroID = Object.keys(HEROES).length;
+    let heroID = HEROES.reduce((max, h) => Math.max(max, h.id), 0) + 1;
     newHero.id = heroID;
     HEROES.push(newHero);
     res.status(201).send(newHero);
@@ -155,7 +155,7 @@ app.delete('/heroes/:id', (req, res) => {
     let heroIndex = getHeroByIndex(heroID);
     if (heroIndex === -1) res.status(404).send(`Hero {} doesn't exist ${heroID}`);
     else {
-      delete HEROES[heroIndex];
+      HEROES.splice(heroIndex, 1);
       res.sendStatus(204);
     }
   } catch(e) {
@@ -187,6 +187,10 @@ app.put('/heroes/:id', updateHero);
 
 
 // listen for requests :)
-const listener = app.listen(process.env.PORT || 8000, () => {
-  console.log('Your app is listening on port ' + listener.address().port);
-});
+if (require.main === module) {
+  const listener = app.listen(process.env.PORT || 8000, () => {
+    console.log('Your app is listening on port ' + listener.address().port);
+  });
+}
+
+module.exports = app;
