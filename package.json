@@ -1,6 +1,6 @@
 {
   "name": "zinggrid-nodejs-express-crud-example",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "",
   "main": "server.js",
   "scripts": {
@@ -19,8 +19,8 @@
   },
   "homepage": "https://github.com/ZingGrid/zinggrid-nodejs-express-crud-example#readme",
   "dependencies": {
-    "body-parser": "1.20.1",
+    "body-parser": "1.20.9",
     "cors": "2.8.5",
-    "express": "4.18.2"
+    "express": "4.22.3"
   }
 }
